@@ -408,7 +408,7 @@ class CCCharlesWorld(World):
         return "Scraps"
 
     def fill_slot_data(self) -> dict[str, Any]:
-        slot_data = {
+        return {
             "world_version": self.world_version.as_simple_string(), # See archipelago.json: check mod<->apworld compliance
             "TrackSwitches": self.options.track_switches.value,
             "CursedFogs": self.options.cursed_fogs.value,
@@ -419,4 +419,3 @@ class CCCharlesWorld(World):
             "TrainAccess": self.options.train_access.value,
             "DeathLink": self.options.death_link.value
         }
-        return slot_data
