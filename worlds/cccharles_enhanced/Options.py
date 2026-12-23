@@ -110,12 +110,223 @@ class StartingGun(Choice):
     visibility = Visibility.all
 
 
-class TrainAccess(Toggle):
+class YellowPaintCanRule(Choice):
     """
-    The key to access the train is randomized if this option is enabled.
-    The train is deactivated right after the tutorial while the key is not received.
+    Add a randomization rule for the Yellow Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Backward:** Randomize the Paint Can and lock the Backward lever until the Paint Can is received.
     """
-    display_name = "Train access"
+    display_name = "Yellow Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_backward = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class OrangePaintCanRule(Choice):
+    """
+    Add a randomization rule for the Orange Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Sprint:** Randomize the Paint Can and lock the Sprint ability until the Paint Can is received.
+    """
+    display_name = "Orange Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_sprint = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class RedPaintCanRule(Choice):
+    """
+    Add a randomization rule for the Red Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Fall:** Randomize the Paint Can and any fall damage causes a death until the Paint Can is received.
+
+    **OHKO:** Randomize the Paint Can and any damage causes a death (One Hit Knock-Out) until the Paint Can is received.
+    """
+    display_name = "Red Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_fall = 2
+    option_ohko = 3
+    default = 1
+    visibility = Visibility.all
+
+
+class PinkPaintCanRule(Choice):
+    """
+    Add a randomization rule for the Pink Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Jump:** Randomize the Paint Can and lock the Jump ability until the Paint Can is received.
+    """
+    display_name = "Pink Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_jump = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class PurplePaintCanRule(Choice):
+    """
+    Add a randomization rule for the Purple Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Shoot:** Randomize the Paint Can and lock the gunning platform until the Paint Can is received.
+    """
+    display_name = "Purple Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_shoot = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class BluePaintCanRule(Choice):
+    """
+    Add a randomization rule for the Blue Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Swim:** Randomize the Paint Can and lock the Swim ability until the Paint Can is received.
+    """
+    display_name = "Blue Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_swim = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class TealPaintCanRule(Choice):
+    """
+    Add a randomization rule for the Teal Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Talk:** Randomize the Paint Can and lock the Talk ability (nobody will answer) until the Paint Can is received.
+    """
+    display_name = "Teal Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_talk = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class GreenPaintCanRule(Choice):
+    """
+    Add a randomization rule for the Green Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Forward:** Randomize the Paint Can and lock the Forward lever until the Paint Can is received.
+    """
+    display_name = "Green Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_forward = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class LimePaintCanRule(Choice):
+    """
+    Add a randomization rule for the Lime Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Hear:** Randomize the Paint Can and lock the Hear ability (attacks will be quiet) until the Paint Can is received.
+    """
+    display_name = "Lime Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_hear = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class WhitePaintCanRule(Choice):
+    """
+    Add a randomization rule for the White Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Read:** Randomize the Paint Can and lock the Read ability (illegible Notes) until the Paint Can is received.
+    """
+    display_name = "White Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_read = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class GrayPaintCanRule(Choice):
+    """
+    Add a randomization rule for the Gray Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Lean:** Randomize the Paint Can and lock the Lean ability until the Paint Can is received.
+    """
+    display_name = "Gray Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_lean = 2
+    default = 1
+    visibility = Visibility.all
+
+
+class BlackPaintCanRule(Choice):
+    """
+    Add a randomization rule for the Black Paint Can.
+
+    **No:** Disabled.
+
+    **Randomized:** Randomize the Paint Can.
+
+    **Teleport:** Randomize the Paint Can and lock the Teleport ability until the Paint Can is received.
+    This not native feature allows to be teleported to the train after a channeling period by pressing a dedicated key.
+    """
+    display_name = "Black Paint Can rule"
+    option_no = 0
+    option_randomized = 1
+    option_teleport = 2
+    default = 1
     visibility = Visibility.all
 
 
@@ -128,5 +339,16 @@ class CCCharlesOptions(PerGameCommonOptions):
     damage_upgrade: DamageUpgrade
     armor_upgrade: ArmorUpgrade
     starting_gun: StartingGun
-    train_access: TrainAccess
+    yellow_paint_can_rule: YellowPaintCanRule
+    orange_paint_can_rule: OrangePaintCanRule
+    red_paint_can_rule: RedPaintCanRule
+    pink_paint_can_rule: PinkPaintCanRule
+    purple_paint_can_rule: PurplePaintCanRule
+    blue_paint_can_rule: BluePaintCanRule
+    teal_paint_can_rule: TealPaintCanRule
+    green_paint_can_rule: GreenPaintCanRule
+    lime_paint_can_rule: LimePaintCanRule
+    white_paint_can_rule: WhitePaintCanRule
+    gray_paint_can_rule: GrayPaintCanRule
+    black_paint_can_rule: BlackPaintCanRule
     death_link: DeathLink

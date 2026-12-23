@@ -271,8 +271,8 @@ class CCCharlesWorld(World):
         return CCCharlesItem(name, classification, item_id, self.player)
 
     def create_items(self) -> None:
-        # Main rule: the number of items and locations must be equal (692 locations)
-        number_of_scraps = 638 # max: 637 + 1 reward from Ronny
+        # Main rule: the number of items and locations must be equal (693 locations)
+        number_of_scraps = 639 # max: 637 + 1 reward from Ronny + 1 because "Train Station Key" is unused
 
         # Add items to full_item_list based on Player Options
         full_item_list = []
@@ -356,9 +356,6 @@ class CCCharlesWorld(World):
         if self.options.starting_gun != "derailer":
             full_item_list += ["Derailer"] * 1
 
-        if self.options.train_access.value:
-            full_item_list += ["Train Station Key"] * 1
-
         full_item_list += ["Scraps"] * number_of_scraps
         full_item_list += ["30 Scraps Reward"] * 3
         full_item_list += ["25 Scraps Reward"] * 1
@@ -416,6 +413,17 @@ class CCCharlesWorld(World):
             "DamageUpgrade": self.options.damage_upgrade.value,
             "ArmorUpgrade": self.options.armor_upgrade.value,
             "StartingGun": self.options.starting_gun.value,
-            "TrainAccess": self.options.train_access.value,
+            "YellowPaintCanRule": self.options.yellow_paint_can_rule.value,
+            "OrangePaintCanRule": self.options.orange_paint_can_rule.value,
+            "RedPaintCanRule": self.options.red_paint_can_rule.value,
+            "PinkPaintCanRule": self.options.pink_paint_can_rule.value,
+            "PurplePaintCanRule": self.options.purple_paint_can_rule.value,
+            "BluePaintCanRule": self.options.blue_paint_can_rule.value,
+            "TealPaintCanRule": self.options.teal_paint_can_rule.value,
+            "GreenPaintCanRule": self.options.green_paint_can_rule.value,
+            "LimePaintCanRule": self.options.lime_paint_can_rule.value,
+            "WhitePaintCanRule": self.options.white_paint_can_rule.value,
+            "GrayPaintCanRule": self.options.gray_paint_can_rule.value,
+            "BlackPaintCanRule": self.options.black_paint_can_rule.value,
             "DeathLink": self.options.death_link.value
         }

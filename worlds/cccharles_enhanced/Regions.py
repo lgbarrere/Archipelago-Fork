@@ -225,9 +225,7 @@ def create_regions(multiworld: MultiWorld, options: CCCharlesOptions, player: in
     multiworld.regions.append(morse_bunker_region)
 
     start_station_region = Region("Start Station", player, multiworld)
-    # Add locations to depending on TrainAccess from Option.py
-    if options.train_access.value:
-        start_station_region.add_locations(loc_start_station, CCCharlesLocation)
+    start_station_region.add_locations(loc_start_station, CCCharlesLocation)
     multiworld.regions.append(start_station_region)
 
     # Place "Victory" event at "Final Boss" location
@@ -242,7 +240,7 @@ def create_regions(multiworld: MultiWorld, options: CCCharlesOptions, player: in
     menu_region.connect(candice_mission_region)
     menu_region.connect(candice_s_house_region, "Candice's House Door")
     menu_region.connect(swamp_region)
-    swamp_region.connect(swamp_islet_region)
+    swamp_region.connect(swamp_islet_region, "Barry's Trial")
     menu_region.connect(junkyard_area_region, "Junkyard Area Fogless")
     menu_region.connect(south_house_region, "South House Fogless")
     menu_region.connect(junkyard_shed_region, "Junkyard Shed Fogless")
